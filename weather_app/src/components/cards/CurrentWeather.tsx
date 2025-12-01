@@ -2,12 +2,16 @@ import React from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import Card from "./Card";
 import { getWeather } from "../../api";
+import type { CoordinationType } from "../../types/type";
 
-function CurrentWeather() {
+type Props = {
+  coordination: CoordinationType;
+};
+function CurrentWeather({ coordination }: Props) {
   const { data, isLoading } = useSuspenseQuery({
-    queryKey: ["weather"],
+    queryKey: ["weather", coordination.lat, coordination.lon],
     queryFn: () => {
-      return getWeather(50, 50);
+      return getWeather(coordination.lat, coordination.lon);
     },
   });
 

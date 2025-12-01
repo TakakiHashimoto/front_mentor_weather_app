@@ -21,6 +21,7 @@ const CurrentSchema = z.object({
   uvi: z.number(),
   clouds: z.number(),
   visibility: z.number(),
+
   wind_speed: z.number(),
   wind_deg: z.number(),
   wind_gust: z.number().optional(), // sometimes missing
@@ -36,7 +37,9 @@ const HourlySchema = z.object({
   dew_point: z.number(),
   uvi: z.number(),
   clouds: z.number(),
-  visibility: z.number(),
+  // visibility: z.number(),
+  // visibility: z.array(z.number().nullable()).optional().default([]),
+  visibility: z.number().nullable().optional(),
   wind_speed: z.number(),
   wind_deg: z.number(),
   wind_gust: z.number().optional(),

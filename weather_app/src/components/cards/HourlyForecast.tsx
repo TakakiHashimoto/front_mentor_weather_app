@@ -2,14 +2,17 @@ import React from "react";
 import Card from "./Card";
 import { useQuery } from "@tanstack/react-query";
 import { getWeather } from "../../api";
+import type { CoordinationType } from "../../types/type";
 
-type Props = {};
+type Props = {
+  coordination: CoordinationType;
+};
 
-function HourlyForecast() {
+function HourlyForecast({ coordination }: Props) {
   const { data, isLoading } = useQuery({
-    queryKey: ["weather"],
+    queryKey: ["weather", coordination.lat, coordination.lon],
     queryFn: () => {
-      return getWeather(50, 50);
+      return getWeather(coordination.lat, coordination.lon);
     },
   });
 

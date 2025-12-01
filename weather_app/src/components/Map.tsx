@@ -2,33 +2,56 @@ import React from "react";
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useMap } from "react-leaflet";
+import type { CoordinationType } from "../types/type";
+import { useMapEvents } from "react-leaflet";
 
-type Props = {};
+type Props = {
+  coordination: CoordinationType;
+  onClick: (lat: number, lon: number) => void;
+};
 
-function Map({}: Props) {
+type MapClickProps = {
+  func: (lat: number, lon: number) => void;
+};
+
+function Map({ coordination, onClick }: Props) {
   return (
     <MapContainer
-      center={[50, 0]}
+      center={[coordination.lat, coordination.lon]}
       zoom={5}
       style={{ width: "1000px", height: "500px" }}
       scrollWheelZoom={false}
     >
-      <MapClick />
+      <MapLocationFound />
+      <MapClick func={onClick} />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <Marker position={[50, 0]}></Marker>
+      <Marker position={[coordination.lat, coordination.lon]}></Marker>
     </MapContainer>
   );
 }
 
-function MapClick() {
+function MapLocationFound() {
+  const map = useMapEvents({
+    click: () => {
+      map.locate();
+    },
+    locationfound: (location) => {
+      console.log(location);
+    },
+  });
+  return null;
+}
+
+function MapClick({ func }: MapClickProps) {
   const map = useMap();
   map.on("click", (event) => {
     console.log(event);
     const { lat, lng } = event.latlng;
     map.panTo([lat, lng]);
+    func(lat, lng);
   });
 
   return null;
